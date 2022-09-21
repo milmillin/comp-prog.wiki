@@ -14,9 +14,9 @@ class RMQ {
     static int _log(int w) { return (int) log2(w); }
   public:
     RMQ(const vector<T> &a) :
-      data(a),
       n(a.size()),
       lvl_cnt(_log(n) + 1),
+      data(a),
       minIndex(lvl_cnt, vector<int>(n, 0)),
       maxIndex(lvl_cnt, vector<int>(n, 0))
     {
@@ -61,7 +61,7 @@ class RMQ {
       if (data[c1] > data[c2]) return c1; else return c2;
     }
 
-    T getMinValue(int l, int r) const { return data[GetMinIndex(l, r)]; }
-    T getMaxValue(int l, int r) const { return data[GetMaxIndex(l, r)]; }
+    T GetMinValue(int l, int r) const { return data[GetMinIndex(l, r)]; }
+    T GetMaxValue(int l, int r) const { return data[GetMaxIndex(l, r)]; }
 };
 ```

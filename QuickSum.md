@@ -11,11 +11,12 @@ class QS {
     }
   }
 
-  void GetSum(size_t l, size_t r) const {
+  T GetSum(size_t l, size_t r) const {
+    r = min(r, data_.size());
     return l == 0 ? data_[r - 1] : data_[r - 1] - data_[l - 1];
   }
   T operator[](size_t idx) const {
-    return idx == 0 ? data[0] : data[idx] - data[idx - 1];
+    return idx == 0 ? data_[0] : data_[idx] - data_[idx - 1];
   }
 };
 ```

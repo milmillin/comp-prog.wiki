@@ -6,9 +6,9 @@ struct SuffixArray {
   // lcp[i] := longest common prefix of T[sa[i]] and T[sa[i + 1]]
   vector<int> lcp;
 
-  SuffixArray(vector<int> s, int lim = 256) {
+  SuffixArray(string s, int lim = 256) {
     int n = s.size() + 1, k = 0, a, b;
-    s.push_back(0);
+    s.push_back(1);
     vector<int> x(n), y(n, 0), ws(max(n, lim)), rank(n);
     for (int i = 0; i < n - 1; i++) x[i] = s[i];
 

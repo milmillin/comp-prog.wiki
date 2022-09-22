@@ -1,4 +1,55 @@
 ```cpp
+// Range Minimum/Maximum Query (RMQ).
+// Ties are broken by the index.
+// Requires <numerics>.
+template <typename T>
+class RMQ {
+ private:
+  int N, B;
+  vector<T> v;
+  vector<vector<int>> min_idx;
+  vector<vector<int>> max_idx;
+
+  static int lvl(int x) { return 31 - __builtin_clz(x); }
+  int cmb(int x, int y, bool is_max) const {  // default = min
+    if (v[x] != v[y]) return ((v[x] < v[y]) != is_max) ? x : y;
+    return ((x < y) != is_max) ? x : y;
+  }
+  int index(int l, int r, bool is_max) const {
+    const auto& tab = is_max ? max_idx : min_idx;
+    int d = lvl(r - l);
+    return cmb(tab[d][l], tab[d][r - (1 << d)], is_max);
+  }
+
+ public:
+  RMQ(const vector<T>& v_)
+      : N(v_.size()),
+        B(lvl(N) + 1),
+        v(v_),
+        min_idx(B, vector<int>(N, -1)),
+        max_idx(B, vector<int>(N, -1)) {
+    iota(min_idx[0].begin(), min_idx[0].end(), 0);
+    iota(max_idx[0].begin(), max_idx[0].end(), 0);
+    for (int i = 1; i < B; i++)
+      for (int j = 0; j + (1 << i) <= N; j++) {
+        min_idx[i][j] =
+            cmb(min_idx[i - 1][j], min_idx[i - 1][j + (1 << (i - 1))], false);
+        max_idx[i][j] =
+            cmb(max_idx[i - 1][j], max_idx[i - 1][j + (1 << (i - 1))], true);
+      }
+  }
+
+  // [l, r)
+  int GetMinIndex(int l, int r) { return index(l, r, false); }
+  int GetMaxIndex(int l, int r) { return index(l, r, true); }
+  T GetMin(int l, int r) { return v[index(l, r, false)]; }
+  T GetMax(int l, int r) { return v[index(l, r, true)]; }
+};
+```
+
+## Long Version
+
+```cpp
 // A helper class for Range Minimum/Maximum Query (RMQ).
 // Ties are broken by the index.
 // Needs <cmath>.

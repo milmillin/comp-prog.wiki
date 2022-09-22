@@ -11,12 +11,13 @@ class UnionFind {
   int GetParent(int i) const { return (p[i] == i) ? i : (p[i] = GetParent(p[i])); }
   bool IsSameSet(int i, int j) const { return GetParent(i) == GetParent(j); }
   int GetCompSize(int i) const { return sz[GetParent(i)]; }
-  void Join(int i, int j) {
+  bool Join(int i, int j) {
     int a = GetParent(i), b = GetParent(j);
-    if (a == b) return;
+    if (a == b) return false;
     if (sz[a] > sz[b]) swap(a, b);
     p[a] = b;
     sz[b] += sz[a];
+    return true;
   }
 };
 ```

@@ -1,4 +1,7 @@
 ```cpp
+// Fenwick Tree.
+// Performs point update and range query.
+// Index starts at 0.
 template <typename T>
 class Fenwick {
  private:

@@ -37,6 +37,23 @@ struct SuffixArray {
 };
 ```
 
+## Tree-like Iteration
+
+```cpp
+  function<void(int, int, int)> proc = [&](int l, int r, int base) {
+    if (l + 1 == r) {
+      // leaf
+      return;
+    }
+    int min_idx = rmq.GetMinIndex(l, r - 1);
+    int min_lcp = sa.lcp[min_idx];
+    // do something
+    proc(l, min_idx + 1, min_lcp);
+    proc(min_idx + 1, r, min_lcp);
+  };
+  proc(0, n, 0);
+```
+
 ## Long Version
 
 ```cpp

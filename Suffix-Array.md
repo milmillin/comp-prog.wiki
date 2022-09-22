@@ -1,9 +1,12 @@
 ```cpp
 // Requires <numeric>
 struct SuffixArray {
-  vector<int> sa, lcp;
+  // T[sa[i]] <= T[sa[j]] for i < j
+  vector<int> sa;
+  // lcp[i] := longest common prefix of T[sa[i]] and T[sa[i + 1]]
+  vector<int> lcp;
 
-  SuffixArray(string s, int lim = 300) {
+  SuffixArray(string s, int lim = 256) {
     int n = s.size() + 1, k = 0, a, b;
     s.push_back(1);
     vector<int> x(n), y(n), ws(max(n, lim)), rank(n);
@@ -25,7 +28,8 @@ struct SuffixArray {
     }
     for (int i = 1; i < n; i++) rank[sa[i]] = i;
     for (int i = 0, j; i < n - 1; lcp[rank[i++]] = k) {
-      for (k && k--, j = sa[rank[i] - 1]; s[i + k] == s[j + k]; k++) {}
+      for (k && k--, j = sa[rank[i] - 1]; s[i + k] == s[j + k]; k++) {
+      }
     }
     sa.erase(sa.begin());
     lcp.erase(lcp.begin());

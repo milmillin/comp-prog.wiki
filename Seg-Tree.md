@@ -1,15 +1,15 @@
 ```cpp
 // Segment Tree.
 // Adapted from https://github.com/atcoder/ac-library/
-template <typename S, S (*op)(const S&, const S&), S e>
+template <typename S, S (*op)(const S&, const S&), S (*e)()>
 class SegTree {
  public:
-  explicit SegTree(int n) : SegTree(vector<S>(n, e)) {}
+  explicit SegTree(int n) : SegTree(vector<S>(n, e())) {}
   explicit SegTree(const vector<S>& v) : _n(int(v.size())) {
     log = 31 - __builtin_clz(_n);
     if ((1 << log) < _n) log++;
     size = 1 << log;
-    d = vector<S>(2 * size, e);
+    d = vector<S>(2 * size, e());
     for (int i = 0; i < _n; i++) d[size + i] = v[i];
     for (int i = size - 1; i >= 1; i--) {
       Update(i);
@@ -26,7 +26,7 @@ class SegTree {
 
   // [l, r)
   S GetRange(int l, int r) const {
-    S sml = e, smr = e;
+    S sml = e(), smr = e();
     l += size;
     r += size;
     while (l < r) {
@@ -53,23 +53,25 @@ Requires `<limits>`.
 ### Max
 ```cpp
 template<typename T>
-T op_max(const T& a, const T& b) { return max(a, b); }
+T op_max_(const T& a, const T& b) { return max(a, b); }
 template<typename T>
-using SegTreeMax = SegTree<T, op_max, numeric_limits<T>::min()>;
+using SegTreeMax = SegTree<T, op_max_, numeric_limits<T>::min>;
 ```
 
 ### Min
 ```cpp
 template<typename T>
-T op_min(const T& a, const T& b) { return min(a, b); }
+T op_min_(const T& a, const T& b) { return min(a, b); }
 template<typename T>
-using SegTreeMin = SegTree<T, op_min, numeric_limits<T>::max()>;
+using SegTreeMin = SegTree<T, op_min_, numeric_limits<T>::max>;
 ```
 
 ### Sum
 ```cpp
 template<typename T>
-T op_sum(const T& a, const T& b) { return a + b; }
+T op_sum_(const T& a, const T& b) { return a + b; }
 template<typename T>
-using SegTreeSum = SegTree<T, op_max, 0>;
+T zero_() { return 0; }
+template<typename T>
+using SegTreeSum = SegTree<T, op_sum_, zero_>;
 ```

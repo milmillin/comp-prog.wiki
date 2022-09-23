@@ -1,5 +1,6 @@
 ```cpp
 // Segment Tree.
+// Adapted from https://github.com/atcoder/ac-library/
 template <typename S, S (*op)(const S&, const S&), S e>
 class SegTree {
  public:

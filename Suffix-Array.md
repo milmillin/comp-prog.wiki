@@ -1,10 +1,13 @@
 ```cpp
+// Suffix Array.
 // Requires <numeric>
 struct SuffixArray {
   // T[sa[i]] <= T[sa[j]] for i < j
   vector<int> sa;
   // lcp[i] := longest common prefix of T[sa[i]] and T[sa[i + 1]]
   vector<int> lcp;
+  // isa[i] := isa[sa[i]] = i
+  vector<int> isa;
 
   SuffixArray(string s, int lim = 256) {
     int n = s.size() + 1, k = 0, a, b;
@@ -33,6 +36,8 @@ struct SuffixArray {
     }
     sa.erase(sa.begin());
     lcp.erase(lcp.begin());
+    isa.resize(s.size());
+    for (int i = 0; i < n; i++) isa[sa[i]] = i;
   }
 };
 ```

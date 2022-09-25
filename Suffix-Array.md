@@ -37,7 +37,7 @@ struct SuffixArray {
     sa.erase(sa.begin());
     lcp.erase(lcp.begin());
     isa.resize(s.size());
-    for (int i = 0; i < n; i++) isa[sa[i]] = i;
+    for (int i = 0; i < (int)s.size(); i++) isa[sa[i]] = i;
   }
 };
 ```

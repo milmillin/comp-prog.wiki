@@ -41,8 +41,8 @@ class SparseSegTree {
       return;
     }
     node->s = op(node->s, other->s);
-    MergeImpl(node->l, other->l.get());
-    MergeImpl(node->r, other->r.get());
+    MergeImpl(node->l, other->l);
+    MergeImpl(node->r, other->r);
   }
 
  public:

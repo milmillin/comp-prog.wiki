@@ -256,6 +256,7 @@ Finds convex hull using Graham scan algorithm in _O(N log N)_ time.
 ```cpp
 std::vector<Vec2> ConvexHull(const std::vector<Vec2>& pts) {
   if (pts.empty()) return std::vector<Vec2>();
+  if (pts.size() == 1) return pts;
   std::vector<Vec2> m_pts = pts;
 
   // find bottom-left point
